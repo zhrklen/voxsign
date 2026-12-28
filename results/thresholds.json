@@ -1,0 +1,26 @@
+{
+  "calibration": "ASVspoof2019 LA dev subset, uncompressed (ref), EER point; not re-tuned for Opus",
+  "aasist_threshold": -1.2652755379676819,
+  "cosine_threshold": 0.40846345938041506,
+  "hamming_threshold": 0.37239583333333337,
+  "rules": {
+    "aasist": "pass (bonafide) iff score >= aasist_threshold; spoof risk = -score",
+    "cosine": "voiceprint pass iff cosine >= cosine_threshold",
+    "hamming": "protected voiceprint pass iff normalized Hamming <= hamming_threshold"
+  },
+  "hamming": 0.37239583333333337,
+  "aasist_spoof_risk": 1.2652755379676819,
+  "ecapa_cos": 0.40846345938041506,
+  "dev_eer": {
+    "aasist_cm": 0.006000000000000003,
+    "ecapa_cosine": 0.008423076923076919,
+    "protected_hamming": 0.021730769230769213
+  },
+  "dev_counts": {
+    "cm_bonafide": 1000,
+    "cm_spoof": 1000,
+    "asv_target": 500,
+    "asv_nontarget": 2600,
+    "enrolled_speakers": 10
+  }
+}

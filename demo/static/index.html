@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>VoxSign demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css?v=5">
+</head>
+<body>
+<a class="skip-link" href="#panels">Skip to user panels</a>
+
+<header class="appbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>
+    </span>
+    <div>
+      <h1>VoxSign</h1>
+      <p class="tagline">Signed voice messages, protected voiceprint and deepfake detector (prototype)</p>
+    </div>
+  </div>
+  <div class="appbar-actions">
+    <button id="add-panel" class="btn btn-ghost" type="button">+ Add user</button>
+    <button id="reset" class="btn btn-danger-outline" type="button">Reset demo</button>
+  </div>
+</header>
+
+<div id="support-warning" class="banner banner-bad hidden" role="alert"></div>
+<div id="app-error" class="banner banner-bad hidden" role="alert"></div>
+<script>
+  // Boot check (plain script, runs even if the app module fails to load): if the app has not
+  // started after 8 s, or a script error happens before it starts, say so on the page.
+  (function () {
+    function show(msg) {
+      var b = document.getElementById("app-error");
+      if (!b) return;
+      var d = document.createElement("div");
+      d.textContent = msg;
+      b.appendChild(d);
+      b.classList.remove("hidden");
+    }
+    window.addEventListener("error", function (e) {
+      if (!window.__voxsignStarted) show("The page could not start: " + (e.message || "script failed to load") +
+        ". Try a hard reload (Cmd+Shift+R).");
+    }, true);
+    setTimeout(function () {
+      if (!window.__voxsignStarted) show("The page did not start. Try a hard reload (Cmd+Shift+R) and check that " +
+        "python demo/server.py is running.");
+    }, 8000);
+  })();
+</script>
+
+<section id="status" class="thresholds" aria-label="Decision thresholds and server status">
+  <span class="muted">Loading server status...</span>
+</section>
+
+
+<main>
+  <section id="panels" class="panels" aria-label="User panels"></section>
+
+  <section id="attacks" class="console card" aria-labelledby="console-title">
+    <div class="section-head">
+      <div>
+        <h2 id="console-title">Attacker console</h2>
+        <p class="muted">Each card runs one attack scenario from the paper (Table III). The result appears in the
+          recipient's panel and next to the expected outcome here.</p>
+      </div>
+    </div>
+
+    <div class="console-inputs">
+      <fieldset class="input-group">
+        <legend>Attack audio and accounts <span class="muted">(used by S2a, S2b, S3, S4)</span></legend>
+        <div class="field-row">
+          <div class="field">
+            <span class="field-label" id="atk-file-label">Attack audio (wav/flac)</span>
+            <label class="btn btn-secondary file-btn">
+              <input id="atk-file" class="visually-hidden" type="file" accept=".wav,.flac,audio/*"
+                     aria-labelledby="atk-file-label">
+              <span>Choose file</span>
+            </label>
+            <span id="atk-file-name" class="muted small">No file chosen</span>
+          </div>
+          <label class="field">
+            <span class="field-label">Opus bit rate</span>
+            <select id="atk-bitrate"></select>
+          </label>
+          <label class="field">
+            <span class="field-label">Victim (sender)</span>
+            <select id="atk-victim"></select>
+          </label>
+          <label class="field">
+            <span class="field-label">Target (recipient)</span>
+            <select id="atk-target"></select>
+          </label>
+        </div>
+        <p class="muted small">Testing path: the file is converted to Opus on the server (audio_utils.opus_encode)
+          and then signed in this browser. An ASVspoof 2019 LA spoof (~/voxsign_data/LA) works well as a
+          "cloned voice". Without a file, S3 reuses the victim's last recording.</p>
+      </fieldset>
+      <fieldset class="input-group">
+        <legend>Message to replay <span class="muted">(used by S1)</span></legend>
+        <label class="field">
+          <span class="field-label">Signed message already sent</span>
+          <select id="s1-msg"></select>
+        </label>
+      </fieldset>
+    </div>
+
+    <div id="scenarios" class="scenarios"></div>
+  </section>
+
+  <details id="log-box" class="card logbox">
+    <summary><span class="summary-title">Server log</span> <span id="log-count" class="chip">0 events</span>
+      <span class="muted small">newest first</span></summary>
+    <div id="log" class="log" role="log" aria-label="Server log"></div>
+  </details>
+</main>
+
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<div id="sr-announce" class="visually-hidden" aria-live="polite"></div>
+
+<script type="module" src="/static/js/app.js?v=5"></script>
+</body>
+</html>

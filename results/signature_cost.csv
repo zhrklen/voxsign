@@ -1,0 +1,34 @@
+metric,value,unit,note
+opus_size_opus24_median,9458.0,B,n=5326 files
+opus_size_opus24_mean,10687.607022155464,B,
+opus_size_opus24_p95,21126.0,B,
+opus_file_bitrate_opus24_median,23.09696933099913,kbit/s,incl. Ogg container
+opus_size_opus8_median,3277.5,B,n=5326 files
+opus_size_opus8_mean,3716.37927149831,B,
+opus_size_opus8_p95,7279.0,B,
+opus_file_bitrate_opus8_median,8.029087643321052,kbit/s,incl. Ogg container
+audio_duration_median,3.3211874999999997,s,
+ed25519_sign_median,385.70849999999996,us,"N=1000, 1000 distinct Opus 24k files"
+ed25519_sign_p95,558.03365,us,
+ed25519_verify_median,657.9995,us,"N=1000, 1000 distinct Opus 24k files"
+ed25519_verify_p95,764.0494,us,
+signature_size,64.0,B,
+public_key_size,32.0,B,stored once per contact (TOFU)
+signed_metadata_size,154.0,B,tag 14 + timestamp 8 + seq 8 + 3 IDs (36 chars) with 4 B length prefixes + 4 B opus length
+transmitted_overhead,80.0,B,signature + timestamp + seq; IDs travel in any envelope
+overhead_vs_median_opus24,0.8458447874814972,%,
+overhead_vs_median_opus8,2.440884820747521,%,
+latency_decode_median,57.30958346975967,ms,"n=50, torch threads=4"
+latency_decode_p95,61.606881354236975,ms,
+latency_aasist_median,189.8775624576956,ms,"n=50, torch threads=4"
+latency_aasist_p95,203.4030684211757,ms,
+latency_ecapa_median,32.226166513282806,ms,"n=50, torch threads=4"
+latency_ecapa_p95,49.71072461921721,ms,
+latency_protect_median,1.5922085149213672,ms,"n=50, torch threads=4"
+latency_protect_p95,2.1359626320190723,ms,
+latency_hamming_median,0.03627105616033077,ms,"n=50, torch threads=4"
+latency_hamming_p95,0.04693532828241586,ms,
+latency_verify_median,0.7165414863266051,ms,"n=50, torch threads=4"
+latency_verify_p95,0.7971100450959057,ms,
+latency_total_median,281.95864550070837,ms,"n=50, torch threads=4"
+latency_total_p95,312.49216972501017,ms,

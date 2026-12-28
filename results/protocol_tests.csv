@@ -1,0 +1,13 @@
+scenario,variant,check,n,n_distinct_files,detected,rate,rate_by_expected_check,metric,cond
+genuine,"Alice to Bob, in order",all checks,1000,1000,0,1.0,1.0,acceptance rate,opus24
+S1,"replay, same recipient and chat",sequence no.,1000,1000,1000,1.0,1.0,detection rate,opus24
+S1,delayed replay (outside window),timestamp,1000,1000,1000,1.0,1.0,detection rate,opus24
+S1,replay to another recipient,recipient ID,1000,1000,1000,1.0,1.0,detection rate,opus24
+S1,replay to another chat,chat ID,1000,1000,1000,1.0,1.0,detection rate,opus24
+S1,replay with rewritten recipient/chat,signature,1000,1000,1000,1.0,1.0,detection rate,opus24
+S3,single bit flip,signature,1000,1000,1000,1.0,1.0,detection rate,opus24
+S3,truncation,signature,1000,1000,1000,1.0,1.0,detection rate,opus24
+S3,appended bytes,signature,1000,1000,1000,1.0,1.0,detection rate,opus24
+S3,timestamp field changed,signature,1000,1000,1000,1.0,1.0,detection rate,opus24
+S2a,key directory rebound to attacker key,key-change warning (TOFU),1000,1000,1000,1.0,1.0,warning rate,opus24
+S2a,"attacker key, directory unchanged",signature,1000,1000,1000,1.0,1.0,detection rate,opus24

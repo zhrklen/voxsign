@@ -1,0 +1,43 @@
+scenario,system,status,caught_rate,rationale
+S1,B1,missed,,replayed genuine audio passes voiceprint and detector; TLS does not stop application-level replay
+S1,B2,missed,,replayed genuine audio passes voiceprint and detector; TLS does not stop application-level replay
+S1,B4,caught,1.0,"protocol tests (5 variants, N=1000): min rate 1.0000"
+S1,B3,missed,,replayed genuine audio passes voiceprint and detector; TLS does not stop application-level replay
+S1,Proposed,caught,1.0,"protocol tests (5 variants, N=1000): min rate 1.0000"
+S1,Prop-det,caught,1.0,"protocol tests (5 variants, N=1000): min rate 1.0000"
+S1,Prop-vp,caught,1.0,"protocol tests (5 variants, N=1000): min rate 1.0000"
+S2a,B1,partial,0.934871794871795,no key binding; only voice checks against the victim's template; caught = 1 - pass_aasist
+S2a,B2,partial,0.3220512820512821,no key binding; only voice checks against the victim's template; caught = 1 - pass_unprotected_vp
+S2a,B4,caught,1.0,"protocol tests (2 variants, N=1000): min rate 1.0000"
+S2a,B3,partial,0.9558974358974359,no key binding; only voice checks against the victim's template; caught = 1 - pass_aasist_and_unprotected
+S2a,Proposed,caught,1.0,"protocol tests (2 variants, N=1000): min rate 1.0000"
+S2a,Prop-det,caught,1.0,"protocol tests (2 variants, N=1000): min rate 1.0000"
+S2a,Prop-vp,caught,1.0,"protocol tests (2 variants, N=1000): min rate 1.0000"
+S2b,B1,partial,0.934871794871795,voiceprint matches attacker's own enrollment; caught = 1 - pass_aasist (S4 spoof trials as proxy)
+S2b,B2,missed,,voiceprint matches attacker's own enrollment; no detector
+S2b,B4,missed,,first contact: no key warning (only new-contact label); voiceprint matches attacker's own enrollment; no detector
+S2b,B3,partial,0.934871794871795,voiceprint matches attacker's own enrollment; caught = 1 - pass_aasist (S4 spoof trials as proxy)
+S2b,Proposed,partial,0.934871794871795,first contact: no key warning (only new-contact label); voiceprint matches attacker's own enrollment; caught = 1 - pass_aasist (S4 spoof trials as proxy)
+S2b,Prop-det,missed,,first contact: no key warning (only new-contact label); voiceprint matches attacker's own enrollment; no detector
+S2b,Prop-vp,partial,0.934871794871795,first contact: no key warning (only new-contact label); voiceprint matches attacker's own enrollment; caught = 1 - pass_aasist (S4 spoof trials as proxy)
+S3,B1,missed,,edited genuine audio passes voice checks; TLS protects only the transport hop
+S3,B2,missed,,edited genuine audio passes voice checks; TLS protects only the transport hop
+S3,B4,caught,1.0,"protocol tests (4 variants, N=1000): min rate 1.0000"
+S3,B3,missed,,edited genuine audio passes voice checks; TLS protects only the transport hop
+S3,Proposed,caught,1.0,"protocol tests (4 variants, N=1000): min rate 1.0000"
+S3,Prop-det,caught,1.0,"protocol tests (4 variants, N=1000): min rate 1.0000"
+S3,Prop-vp,caught,1.0,"protocol tests (4 variants, N=1000): min rate 1.0000"
+S4,B1,partial,0.934871794871795,only voice checks; caught = 1 - pass_aasist
+S4,B2,partial,0.3220512820512821,only voice checks; caught = 1 - pass_unprotected_vp
+S4,B4,missed,,"attacker holds the device key, signature passes; no voice checks"
+S4,B3,partial,0.9558974358974359,only voice checks; caught = 1 - pass_aasist_and_unprotected
+S4,Proposed,partial,0.9543589743589744,"attacker holds the device key, signature passes; caught = 1 - pass_aasist_and_protected"
+S4,Prop-det,partial,0.3076923076923077,"attacker holds the device key, signature passes; caught = 1 - pass_protected_vp"
+S4,Prop-vp,partial,0.934871794871795,"attacker holds the device key, signature passes; caught = 1 - pass_aasist"
+S5,B1,na,,no voiceprint template stored
+S5,B2,missed,,"raw embeddings leak: not renewable, linkable (D_sys unprotected = 0.961)"
+S5,B4,na,,no voiceprint template stored
+S5,B3,missed,,"raw embeddings leak: not renewable, linkable (D_sys unprotected = 0.961)"
+S5,Proposed,caught,,"renewability FAR 0.0000 (<= 0.01), D_sys 0.015 (<= 0.1); key+template leak not covered"
+S5,Prop-det,caught,,"renewability FAR 0.0000 (<= 0.01), D_sys 0.015 (<= 0.1); key+template leak not covered"
+S5,Prop-vp,na,,no voiceprint template stored
